@@ -28,3 +28,55 @@ const displayExpenses = function () {
 };
 
 console.log(displayExpenses());
+
+// calculating total expenses
+const calculateTotalExpenses = function () {
+  let totalExpenses = 0;
+  expenses.forEach((expense) => {
+    totalExpenses += expense.amount;
+  });
+  return totalExpenses;
+};
+
+console.log('Total Expenses: $' + calculateTotalExpenses());
+
+// average expense
+const calculateAverageExpense = function () {
+  const totalExpenses = calculateTotalExpenses();
+  const averageExpense = totalExpenses / expenses.length;
+  return averageExpense;
+};
+
+console.log('Average Expense: $' + calculateAverageExpense());
+
+//most expensive expense
+const findMostExpensiveExpense = function () {
+  let mostExpensiveExpense = expenses[0];
+  expenses.forEach((expense) => {
+    if (expense.amount > mostExpensiveExpense.amount) {
+      mostExpensiveExpense = expense;
+    }
+  });
+  return (
+    "Most Expensive Expense: " +
+    mostExpensiveExpense.name +
+    " - $" +
+    mostExpensiveExpense.amount
+  );
+}
+
+console.log(findMostExpensiveExpense());
+
+// categorizing expenses
+const categorizeExpenses = function () {
+  const categorizedExpenses = {}; 
+  expenses.forEach((expense) => {
+    if (!categorizedExpenses[expense.category]) { // Check if the category already exists in the object
+      categorizedExpenses[expense.category] = [];
+    }
+    categorizedExpenses[expense.category].push(expense);
+  });
+  return ("Categorized Expenses: " + JSON.stringify(categorizedExpenses)); // Return the categorizedExpenses;
+};
+
+console.log(categorizeExpenses());
